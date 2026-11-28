@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Главная | Создание сайтов{% endblock %}
+
+{% block content %}
+<!-- Главный экран (HERO) -->
+<section class="hero">
+    <div class="hero__glow"></div>
+    <div class="container hero__container">
+        <div class="hero__content">
+            <h1 class="hero__title anim-title">Создаю сайты, <br>которые <span class="text-outline">продают</span></h1>
+            <p class="hero__subtitle anim-text">Современный дизайн, высокая скорость и анимации. <br>Отвечаю на заявки в течение 24 часов.</p>
+            <div class="hero__actions anim-btn">
+                <button class="btn magnetic open-modal">Оставить заявку</button>
+                <a href="#cases" class="btn btn--outline magnetic">Смотреть кейсы</a>
+            </div>
+        </div>
+        <div class="hero__3d-wrapper">
+            <div class="hero__3d-element" id="3d-card">
+                <div class="hero__3d-inner"><span>3D</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЕКЦИЯ: КЕЙСЫ -->
+<section class="section cases" id="cases">
+    <div class="container">
+        <h2 class="section__title">Мои <span class="text-outline">работы</span></h2>
+
+        <div class="cases__grid">
+            <!-- Кейс 1 -->
+            <a href="/case/1" class="case-card">
+                <div class="case-card__img-wrap">
+                    <!-- Вставляем картинку -->
+                    <img src="{{ url_for('static', filename='img/case1.jpg') }}" alt="Интернет-магазин одежды" class="case-card__img">
+                </div>
+                <div class="case-card__info">
+                    <h3>Интернет-магазин одежды</h3>
+                    <p>Разработка дизайна и верстка</p>
+                </div>
+            </a>
+
+            <!-- Кейс 2 -->
+            <a href="/case/2" class="case-card">
+                <div class="case-card__img-wrap">
+                    <img src="{{ url_for('static', filename='img/case2.jpg') }}" alt="Сайт для студии дизайна" class="case-card__img">
+                </div>
+                <div class="case-card__info">
+                    <h3>Сайт для студии дизайна</h3>
+                    <p>Создание портфолио с 3D-эффектами</p>
+                </div>
+            </a>
+
+            <!-- Кейс 3 -->
+            <a href="/case/3" class="case-card">
+                <div class="case-card__img-wrap">
+                    <img src="{{ url_for('static', filename='img/case3.jpg') }}" alt="Лендинг для IT-курсов" class="case-card__img">
+                </div>
+                <div class="case-card__info">
+                    <h3>Лендинг для IT-курсов</h3>
+                    <p>Высокая конверсия и анимации</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- СЕКЦИЯ: ОТЗЫВЫ -->
+<section class="section reviews" id="reviews">
+    <div class="container">
+        <h2 class="section__title">Отзывы <span class="text-outline">клиентов</span></h2>
+        <div class="reviews__slider">
+    <!-- Цикл по отзывам из базы данных -->
+    {% for review in reviews %}
+    <div class="review-card">
+        <div class="review-card__stars">
+            {% for i in range(review[3]) %}★{% endfor %}
+        </div>
+        <p class="review-card__text">"{{ review[2] }}"</p>
+        <div class="review-card__author">
+            <div class="review-card__avatar"></div>
+            <div>
+                <strong>{{ review[0] }}</strong>
+                <span>{{ review[1] }}</span>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Если отзывов нет, показываем заглушку -->
+    <div class="review-card">
+        <div class="review-card__stars">★★★★★</div>
+        <p class="review-card__text">"Здесь скоро появятся отзывы моих клиентов."</p>
+        <div class="review-card__author">
+            <div class="review-card__avatar"></div>
+            <div><strong>Ваш отзыв</strong><span>Ждем вас</span></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+    </div>
+</section>
+
+<!-- СЕКЦИЯ: РЕКЛАМА -->
+<section class="section ad-banner">
+    <div class="container">
+        <div class="ad-banner__box anim-title">
+            <h2>Здесь могла бы быть ваша реклама</h2>
+            <p>Свяжитесь со мной, чтобы обсудить условия размещения.</p>
+        </div>
+    </div>
+</section>
+
+<!-- СЕКЦИЯ: FAQ (ПЕРЕДЕЛАННЫЙ, СТИЛЬНЫЙ) -->
+<section class="section faq" id="faq">
+    <div class="container">
+        <h2 class="section__title">Частые <span class="text-outline">вопросы</span></h2>
+        <div class="faq__list">
+            <div class="faq__item">
+                <button class="faq__question">Сколько стоит разработка сайта? <span>+</span></button>
+                <div class="faq__answer"><p>Так как Мы начинающая компания, цена относительно дешёвая - от 5000 руб. Точная стоимость обговаривается после Вашей заявки.</p></div>
+            </div>
+            <div class="faq__item">
+                <button class="faq__question">Сколько времени занимает создание? <span>+</span></button>
+                <div class="faq__answer"><p>Обычно от 2 недель. Если нужно срочно (за 3-5 дней) — это возможно с наценкой за срочность.</p></div>
+            </div>
+            <div class="faq__item">
+                <button class="faq__question">Вы делаете адаптацию под телефоны? <span>+</span></button>
+                <div class="faq__answer"><p>Да, обязательно. Все сайты, которые Мы создаём, идеально отображаются на смартфонах, планшетах и компьютерах.</p></div>
+            </div>
+            <div class="faq__item">
+                <button class="faq__question">Как происходит оплата? <span>+</span></button>
+                <div class="faq__answer"><p>Мы предоставляем первичный образ сайта. Если вопросов и пожеланий не возникают, Мы получаем оплату в полной стоимости и передаем все права сайта в Ваши руки.</p></div>
+            </div>
+            <div class="faq__item">
+                <button class="faq__question">Что нужно для старта? <span>+</span></button>
+                <div class="faq__answer"><p>Просто ваша идея или примеры сайтов, которые вам нравятся. Весь остальной контент (тексты, картинки) поможем собрать.</p></div>
+            </div>
+            <div class="faq__item">
+                <button class="faq__question">У меня остался вопрос, куда могу обратиться? <span>+</span></button>
+                <div class="faq__answer"><p>Вы можете оставить заявку одной кнопкой, после чего с Вами свяжутся.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- СЕКЦИЯ: КОНТАКТЫ (Форма) -->
+<section class="section contact" id="contact">
+    <div class="container">
+        <div class="contact__box">
+            <div class="contact__info">
+                <h2>Готовы обсудить <br>ваш проект?</h2>
+                <p>Оставьте заявку, и я свяжусь с вами <strong>в течение 24 часов</strong>.</p>
+            </div>
+            <form class="contact__form" action="/submit_form" method="POST">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="text" name="contact" placeholder="Email или @Telegram" required>
+                <div class="contact__radio-group">
+                    <label><input type="radio" name="method" value="email" checked> <span>Почта</span></label>
+                    <label><input type="radio" name="method" value="telegram"> <span>Telegram</span></label>
+                </div>
+                <button type="submit" class="btn magnetic">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- КНОПКА ЗАЯВКИ ДЛЯ МОБИЛЬНЫХ -->
+<button class="mobile-cta open-modal">Оставить заявку</button>
+
+<!-- МОДАЛЬНОЕ ОКНО (POP-UP) -->
+<div class="modal" id="modal">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+        <button class="modal__close">&times;</button>
+        <h2 class="modal__title">Оставить заявку</h2>
+        <p class="modal__text">Отвечу в течение 24 часов</p>
+        <form class="contact__form" action="/submit_form" method="POST">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="text" name="contact" placeholder="Email или @Telegram" required>
+            <div class="contact__radio-group">
+                <label><input type="radio" name="method" value="email" checked> Почта</label>
+                <label><input type="radio" name="method" value="telegram"> Telegram</label>
+            </div>
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
