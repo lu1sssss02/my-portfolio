@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Уникальный заголовок страницы (то, что видно во вкладке браузера) -->
+    <title>{% block title %}Создание сайтов на заказ{% endblock %}</title>
+
+    <!-- Мета-описание для поисковиков (то, что показывается в Google/Яндексе) -->
+    <meta name="description" content="{% block description %}Создаю современные сайты, которые приносят клиентов. Быстрый запуск, крутой дизайн, поддержка.{% endblock %}">
+
+    <!-- Разметка для соцсетей (Open Graph) -->
+<meta property="og:title" content="{% block og_title %}Создание сайтов на заказ{% endblock %}">
+<meta property="og:description" content="{% block og_description %}Современный дизайн, высокая скорость и анимации. Отвечаю на заявки в течение 2 часов.{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="http://127.0.0.1:5000{{ request.path }}">
+<meta property="og:image" content="{{ url_for('static', filename='img/preview.jpg', _external=True) }}">
+
+<!-- Для Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{% block tw_title %}Создание сайтов на заказ{% endblock %}">
+<meta name="twitter:image" content="{{ url_for('static', filename='img/preview.jpg', _external=True) }}">
+
+    <!-- Подключение современных шрифтов от Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Подключение наших стилей -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ХЕДЕР (Шапка сайта) -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="/" class="logo">Luis Design</a>
+            <nav class="nav">
+                <a href="#cases">Кейсы</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#faq">Вопросы</a>
+                <a href="#contact" class="btn btn--small">Заявка</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ (сюда будут вставляться блоки других страниц) -->
+    <main>
+        {% block content %}
+        <!-- Здесь будет уникальный код каждой страницы -->
+        {% endblock %}
+    </main>
+
+    <!-- ФУТЕР (Подвал сайта) -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Мое Портфолио. Все права защищены.</p>
+            <div class="footer__links">
+                <a href="/privacy">Политика конфиденциальности</a>
+                <a href="https://t.me/lu1sssss" target="_blank">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"><</script>
+
+    <!-- Подключение наших скриптов (анимации) -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
