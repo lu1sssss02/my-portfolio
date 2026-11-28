@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin_leads_123
+Disallow: /thanks
+Allow: /
+
+Sitemap: https://127.0.0.1:5000/sitemap.xml

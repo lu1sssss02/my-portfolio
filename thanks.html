@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Заявка отправлена | Спасибо{% endblock %}
+{% block description %}Ваша заявка успешно отправлена. Я свяжусь с вами в течение 24 часов.{% endblock %}
+
+{% block content %}
+<section class="section thanks-page">
+    <div class="container" style="text-align: center; min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <h1 class="hero__title" style="font-size: 60px; margin-bottom: 20px;">Заявка <span class="text-outline">принята!</span></h1>
+        <p style="font-size: 20px; color: #888; margin-bottom: 40px; max-width: 500px;">
+            Спасибо за доверие. Я уже получил вашу заявку и свяжусь с вами <strong>в течение 24 часов</strong>.
+        </p>
+        <a href="/" class="btn magnetic">Вернуться на главную</a>
+    </div>
+</section>
+{% endblock %}
